@@ -12,6 +12,8 @@ https://github.com/boostorg/boost/issues/914
 Suppose you download the codes into D:/work/Projects/BambuStudio  
 create a directory to store the dependence built: D:/work/Projects/BambuStudio_dep
 
+Make sure that Visual Studio is using a [Configure Preset](https://learn.microsoft.com/en-us/cpp/build/cmake-presets-vs?view=msvc-170#default-configure-presets) that specifies the Visual Studio 17 2022 CMake generator. The default is Ninja, which can cause confusing conflicts with the commands below.
+
 open 'x64 Native Tools Command Prompt for VS 2019' as the windows shell, and execute following commands in shell:  
 `cd BambuStudio/deps`  
 `mkdir build`  
@@ -28,7 +30,7 @@ create a directory to store the installed files at D:/work/Projects/BambuStudio/
 `mkdir install_dir`  
 `mkdir build;cd build`  
 
-set -DWIN10SDK_PATH to your windows sdk path(for example: C:/Program Files (x86)/Windows Kits/10/Include/10.0.22000.0) in below command:  
+set -DCMAKE_PREFIX_PATH to `usr/local` under the directory that your deps build wrote to, and -DWIN10SDK_PATH to your windows sdk path(for example: C:/Program Files (x86)/Windows Kits/10/Include/10.0.22000.0) in below command:  
 `cmake .. -G "Visual Studio 17 2022" -A X64 -DBBL_RELEASE_TO_PUBLIC=1 -DCMAKE_PREFIX_PATH="D:/work/Projects/BambuStudio_dep/usr/local" -DCMAKE_INSTALL_PREFIX="../install_dir" -DCMAKE_BUILD_TYPE=Release -DWIN10SDK_PATH="C:/Program Files (x86)/Windows Kits/10/Include/10.0.22000.0"` 
 
 then build it using command  
